@@ -268,6 +268,8 @@ class SalesInvoiceDownPayment(SalesInvoice):
 								"credit_in_transaction_currency": flt(amount, item.precision("net_amount")),
 								"cost_center": item.cost_center,
 								"project": item.project or self.project,
+								"remarks": item.get("remarks")
+								or f'{_("Item")}: {item.qty} {item.item_code} - {_(item.uom)} / {_("Customer")}: {self.customer}',
 								"accounting_journal": self.accounting_journal,
 							},
 							account_currency,
